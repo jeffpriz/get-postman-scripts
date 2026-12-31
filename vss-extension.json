@@ -2,7 +2,7 @@
     "manifestVersion": 1,
     "id": "getPostmanJSON",
     "name": "Get Postman Scripts",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "publisher": "OneLuckiDev",
     "targets": [
         {
@@ -59,7 +59,10 @@
     "content": {
         "details": {
             "path": "README.md"
-        }
+        },
+        "license": {
+            "path": "LICENSE"
+        }        
     },
     "links": {
         "privacypolicy": {
