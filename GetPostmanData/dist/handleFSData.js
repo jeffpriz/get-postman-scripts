@@ -1,5 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.OpenFile = OpenFile;
+exports.SaveFile = SaveFile;
+exports.MakeDirectory = MakeDirectory;
 var tslib_1 = require("tslib");
 var gfs = require("graceful-fs");
 var tl = require("azure-pipelines-task-lib");
@@ -25,7 +28,6 @@ function OpenFile(filename) {
         });
     });
 }
-exports.OpenFile = OpenFile;
 function SaveFile(filename, jsonData) {
     return tslib_1.__awaiter(this, void 0, void 0, function () {
         var _this = this;
@@ -62,7 +64,6 @@ function SaveFile(filename, jsonData) {
         });
     });
 }
-exports.SaveFile = SaveFile;
 function MakeDirectory(dirname) {
     return tslib_1.__awaiter(this, void 0, void 0, function () {
         var _this = this;
@@ -105,5 +106,4 @@ function MakeDirectory(dirname) {
         });
     });
 }
-exports.MakeDirectory = MakeDirectory;
 //# sourceMappingURL=handleFSData.js.map

@@ -13,9 +13,9 @@
     "version": {
       "Major": "1",
       "Minor": "0", 
-      "Patch": "1"
+      "Patch": "2"
     },
-    "minimumAgentVersion": "1.95.0",
+    "minimumAgentVersion": "4.248.0",
     "instanceNameFormat": "Get Postman Script",
     "groups": [
         {
@@ -74,7 +74,11 @@
 
     ],
     "execution": {
-      "Node": {
+      "Node20_1": {
+        "target": "./dist/taskEntry.js",
+        "argumentFormat": ""
+      },
+      "Node24": {
         "target": "./dist/taskEntry.js",
         "argumentFormat": ""
       }

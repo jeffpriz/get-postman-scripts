@@ -1,0 +1,52 @@
+name: Build and package extension
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: GetPostmanData/package-lock.json
+      - run: npm ci
+        working-directory: GetPostmanData
+      - run: npm run build
+        working-directory: GetPostmanData
+      - run: npm test
+        working-directory: GetPostmanData
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: GetPostmanData/package-lock.json
+      - run: npm ci && npm run build && npm prune --omit=dev
+        working-directory: GetPostmanData
+      - run: npx --yes tfx-cli@0.24.2 extension create --manifest-globs vss-extension.json --output-path "$RUNNER_TEMP/extension.vsix" --no-prompt
+      - name: Test packaged task
+        run: |
+          unzip -q "$RUNNER_TEMP/extension.vsix" -d "$RUNNER_TEMP/extension"
+          TASK_DIRECTORY="$RUNNER_TEMP/extension/GetPostmanData" node --test GetPostmanData/tests/*.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension
+          path: ${{ runner.temp }}/extension.vsix
+          if-no-files-found: error
