@@ -19,8 +19,8 @@
     "url": "https://github.com/jeffpriz/vsts-json-to-variable"
   },
   "devDependencies": {
-    "typescript": "^2.4.2",
-    "@types/node": "^6.0.31"
+    "@types/node": "^24.10.0",
+    "typescript": "^5.7.2"
   },
   "files": [
     "dist/",
@@ -28,14 +28,14 @@
     "config/"
   ],
   "dependencies": {
-    "uuid":"^3.3.2",
-    "azure-pipelines-task-lib":"^2.8.0",
-    "reflect-metadata": "^0.1.10",
-    "tslib": "~1.9.3",
+    "azure-pipelines-task-lib": "^5.2.4",
+    "graceful-fs": "^4.1.15",
     "node-fetch": "2.0.0",
-    "graceful-fs":"^4.1.15",
     "parse-json": "^4.0.0",
+    "reflect-metadata": "^0.1.10",
     "request": "2.87.0",
-    "request-promise-native": "^1.0.5"
+    "request-promise-native": "^1.0.5",
+    "tslib": "~1.9.3",
+    "uuid": "^3.3.2"
   }
 }

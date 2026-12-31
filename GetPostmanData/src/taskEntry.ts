@@ -24,7 +24,7 @@ async function validateInputs()
     
     validInputs = true;
     try {
-        postman_header_apiKey = tl.getInput('apiKey',true);
+        postman_header_apiKey = tl.getInput('apiKey',true)!;
         
 
     }
@@ -38,7 +38,7 @@ async function validateInputs()
 
     try
     {
-        fileSaveLocation = tl.getInput('fileLocation', true);
+        fileSaveLocation = tl.getInput('fileLocation', true)!;
         if(!(fileSaveLocation.endsWith("\\") || fileSaveLocation.endsWith("/")))
         {
             fileSaveLocation = fileSaveLocation + "\\";
@@ -70,7 +70,7 @@ async function validateInputs()
     
     try
     {
-        environment_folder = tl.getInput('environmentFolder', true);
+        environment_folder = tl.getInput('environmentFolder', true)!;
         if(!(environment_folder.endsWith("\\") || environment_folder.endsWith("/")))
         {
             environment_folder = environment_folder + "\\";
@@ -86,7 +86,7 @@ async function validateInputs()
         
     try
     {
-        apiPause = parseInt(tl.getInput('pauseDuration', true));
+        apiPause = parseInt(tl.getInput('pauseDuration', true)!);
         
     }
     catch(ex)

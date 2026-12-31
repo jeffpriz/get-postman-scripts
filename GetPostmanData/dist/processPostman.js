@@ -1,5 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.callPostman = callPostman;
+exports.ProcessAllCollections = ProcessAllCollections;
+exports.RunPostmanCollectionGet = RunPostmanCollectionGet;
+exports.RunPostmanEnvironmentGet = RunPostmanEnvironmentGet;
+exports.ProcessAllEnvironments = ProcessAllEnvironments;
 var tslib_1 = require("tslib");
 var tl = require("azure-pipelines-task-lib");
 var FSData = require("./handleFSData");
@@ -49,7 +54,6 @@ function callPostman(apiEndpoint, headerApiKey, apiPause) {
         });
     });
 }
-exports.callPostman = callPostman;
 function delay(ms) {
     return tslib_1.__awaiter(this, void 0, void 0, function () {
         return tslib_1.__generator(this, function (_a) {
@@ -62,16 +66,17 @@ function ProcessAllCollections(collectionList, apiEndpoint, headerApiKey, fileSa
         var _this = this;
         return tslib_1.__generator(this, function (_a) {
             return [2 /*return*/, new Promise(function (resolve, reject) { return tslib_1.__awaiter(_this, void 0, void 0, function () {
-                    var e_2, _a, _b, _c, thisCollection, thisCollectionJSON, ex_1, e_2_1;
+                    var _a, _b, thisCollection, thisCollectionJSON, ex_1, e_2_1;
+                    var e_2, _c;
                     return tslib_1.__generator(this, function (_d) {
                         switch (_d.label) {
                             case 0:
                                 _d.trys.push([0, 8, 9, 10]);
-                                _b = tslib_1.__values(collectionList.collections), _c = _b.next();
+                                _a = tslib_1.__values(collectionList.collections), _b = _a.next();
                                 _d.label = 1;
                             case 1:
-                                if (!!_c.done) return [3 /*break*/, 7];
-                                thisCollection = _c.value;
+                                if (!!_b.done) return [3 /*break*/, 7];
+                                thisCollection = _b.value;
                                 console.log("attempting to call Postman API for collection..");
                                 console.log(thisCollection.name + " - " + thisCollection.uid.toString());
                                 _d.label = 2;
@@ -92,7 +97,7 @@ function ProcessAllCollections(collectionList, apiEndpoint, headerApiKey, fileSa
                                 reject(ex_1);
                                 return [3 /*break*/, 6];
                             case 6:
-                                _c = _b.next();
+                                _b = _a.next();
                                 return [3 /*break*/, 1];
                             case 7: return [3 /*break*/, 10];
                             case 8:
@@ -101,7 +106,7 @@ function ProcessAllCollections(collectionList, apiEndpoint, headerApiKey, fileSa
                                 return [3 /*break*/, 10];
                             case 9:
                                 try {
-                                    if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
+                                    if (_b && !_b.done && (_c = _a.return)) _c.call(_a);
                                 }
                                 finally { if (e_2) throw e_2.error; }
                                 return [7 /*endfinally*/];
@@ -112,7 +117,6 @@ function ProcessAllCollections(collectionList, apiEndpoint, headerApiKey, fileSa
         });
     });
 }
-exports.ProcessAllCollections = ProcessAllCollections;
 function RunPostmanCollectionGet(apiEndpoint, headerApiKey, fileSaveLocation, apiPause) {
     return tslib_1.__awaiter(this, void 0, void 0, function () {
         var _this = this;
@@ -151,7 +155,6 @@ function RunPostmanCollectionGet(apiEndpoint, headerApiKey, fileSaveLocation, ap
         });
     });
 }
-exports.RunPostmanCollectionGet = RunPostmanCollectionGet;
 function RunPostmanEnvironmentGet(apiEndpoint, headerApiKey, fileSaveLocation, apiPause) {
     return tslib_1.__awaiter(this, void 0, void 0, function () {
         var _this = this;
@@ -200,22 +203,22 @@ function RunPostmanEnvironmentGet(apiEndpoint, headerApiKey, fileSaveLocation, a
         });
     });
 }
-exports.RunPostmanEnvironmentGet = RunPostmanEnvironmentGet;
 function ProcessAllEnvironments(environmentList, apiEndpoint, headerApiKey, fileSaveLocation, apiPause) {
     return tslib_1.__awaiter(this, void 0, void 0, function () {
         var _this = this;
         return tslib_1.__generator(this, function (_a) {
             return [2 /*return*/, new Promise(function (resolve, reject) { return tslib_1.__awaiter(_this, void 0, void 0, function () {
-                    var e_3, _a, _b, _c, thisEnvironment, thisEnvironmentJSON, ex_5, e_3_1;
+                    var _a, _b, thisEnvironment, thisEnvironmentJSON, ex_5, e_3_1;
+                    var e_3, _c;
                     return tslib_1.__generator(this, function (_d) {
                         switch (_d.label) {
                             case 0:
                                 _d.trys.push([0, 8, 9, 10]);
-                                _b = tslib_1.__values(environmentList.environments), _c = _b.next();
+                                _a = tslib_1.__values(environmentList.environments), _b = _a.next();
                                 _d.label = 1;
                             case 1:
-                                if (!!_c.done) return [3 /*break*/, 7];
-                                thisEnvironment = _c.value;
+                                if (!!_b.done) return [3 /*break*/, 7];
+                                thisEnvironment = _b.value;
                                 console.log("attempting to call Postman API for environment..");
                                 console.log(thisEnvironment.name + " - " + thisEnvironment.uid.toString());
                                 _d.label = 2;
@@ -236,7 +239,7 @@ function ProcessAllEnvironments(environmentList, apiEndpoint, headerApiKey, file
                                 reject(ex_5);
                                 return [3 /*break*/, 6];
                             case 6:
-                                _c = _b.next();
+                                _b = _a.next();
                                 return [3 /*break*/, 1];
                             case 7: return [3 /*break*/, 10];
                             case 8:
@@ -245,7 +248,7 @@ function ProcessAllEnvironments(environmentList, apiEndpoint, headerApiKey, file
                                 return [3 /*break*/, 10];
                             case 9:
                                 try {
-                                    if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
+                                    if (_b && !_b.done && (_c = _a.return)) _c.call(_a);
                                 }
                                 finally { if (e_3) throw e_3.error; }
                                 return [7 /*endfinally*/];
@@ -256,5 +259,4 @@ function ProcessAllEnvironments(environmentList, apiEndpoint, headerApiKey, file
         });
     });
 }
-exports.ProcessAllEnvironments = ProcessAllEnvironments;
 //# sourceMappingURL=processPostman.js.map
