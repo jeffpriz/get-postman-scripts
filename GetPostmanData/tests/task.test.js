@@ -27,6 +27,7 @@ for (const downloadEnvironments of [false, true]) {
         ], {
             encoding: 'utf8',
             timeout: 10000,
+            cwd: output,
             env: {
                 ...process.env,
                 INPUT_APIKEY: 'test-key',

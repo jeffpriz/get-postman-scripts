@@ -19,6 +19,11 @@ steps: --
 ## Functionality
 This task will pull your Postman scripts from your Postman enterprise account.  You will need to provide the api credentials Token for the task to validate with Postman
 
+## Agent compatibility and packaging
+The task supports Node 24 and falls back to Node 20 on agents that provide it. Agent version 4.248.0 or later is required; Node 24 requires agent version 4.265.1 or later. The agent selects the highest available supported handler.
+
+The GitHub Actions workflow builds and tests both runtimes, then packages and tests a VSIX artifact. To package locally, run `npm ci`, `npm run build`, and `npm prune --omit=dev` in `GetPostmanData`, then run `npx --yes tfx-cli@0.24.2 extension create --manifest-globs vss-extension.json --output-path extension.vsix` from the repository root. Publishing the VSIX requires Marketplace publisher authorization.
+
 
 ## Input Value usage
 **Script Output location**
