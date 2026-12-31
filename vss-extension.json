@@ -2,7 +2,7 @@
     "manifestVersion": 1,
     "id": "getPostmanJSON",
     "name": "Get Postman Scripts",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "publisher": "OneLuckiDev",
     "targets": [
         {
@@ -63,7 +63,7 @@
     },
     "links": {
         "privacypolicy": {
-            "uri": "https://github.com/jeffpriz/get-postman-scripts/blob/main/PRIVACY.md"
+            "uri": "https://github.com/jeffpriz/get-postman-scripts/blob/main/PRIVACY-POLICY.md"
         },
         "support": {
             "uri": "https://github.com/jeffpriz/get-postman-scripts/issues"
