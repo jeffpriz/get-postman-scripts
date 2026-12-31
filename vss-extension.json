@@ -61,6 +61,17 @@
             "path": "README.md"
         }
     },
+    "links": {
+        "privacypolicy": {
+            "uri": "https://github.com/jeffpriz/get-postman-scripts/blob/main/PRIVACY.md"
+        },
+        "support": {
+            "uri": "https://github.com/jeffpriz/get-postman-scripts/issues"
+        },
+        "repository": {
+            "uri": "https://github.com/jeffpriz/get-postman-scripts"
+        }
+    },
     "repository": {
         "type": "git",
         "uri": "https://github.com/jeffpriz/get-postman-scripts"
